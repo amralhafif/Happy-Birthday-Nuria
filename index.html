@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600;700&family=Patrick+Hand&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Audio Latar -->
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <!-- Tombol Kontrol Musik (muncul setelah tirai terbuka) -->
+  <button id="music-toggle" class="music-toggle hidden" title="Putar / Hentikan Musik" aria-label="Kontrol Musik">
+    🔊
+  </button>
+
+  <!-- Layer Konfeti Global -->
+  <div id="confetti-layer" class="confetti-layer"></div>
+
+  <!-- =========================================================
+       HALAMAN 1: TIRAI MERAH, JAM ANALOG & HITUNG MUNDUR
+  ========================================================== -->
+  <section id="screen-curtain" class="screen-curtain">
+    <div id="curtain-left" class="curtain curtain-left"></div>
+    <div id="curtain-right" class="curtain curtain-right"></div>
+
+    <div id="clock-stage" class="clock-stage">
+      <!-- Jam Analog -->
+      <div class="analog-clock" id="analog-clock">
+        <div class="clock-inner">
+          <span class="clock-brand">HAPPY BIRTHDAY</span>
+          <div class="roman r-12">XII</div>
+          <div class="roman r-1">I</div>
+          <div class="roman r-2">II</div>
+          <div class="roman r-3">III</div>
+          <div class="roman r-4">IV</div>
+          <div class="roman r-5">V</div>
+          <div class="roman r-6">VI</div>
+          <div class="roman r-7">VII</div>
+          <div class="roman r-8">VIII</div>
+          <div class="roman r-9">IX</div>
+          <div class="roman r-10">X</div>
+          <div class="roman r-11">XI</div>
+
+          <div class="hand hour-hand" id="hour-hand"></div>
+          <div class="hand minute-hand" id="minute-hand"></div>
+          <div class="hand second-hand" id="second-hand"></div>
+          <div class="clock-center-pin"></div>
+        </div>
+      </div>
+
+      <!-- Kotak Hitung Mundur Digital -->
+      <div class="countdown-box">
+        <p class="countdown-label">★ MENUNGGU MOMEN SPESIAL ★</p>
+        <div id="digital-time" class="digital-time">11:59:55</div>
+        <p class="countdown-sub">Hampir tiba waktunya untuk merayakan</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN 2: LAYAR KUNCI PIN KODE RAHASIA
+  ========================================================== -->
+  <section id="screen-pin" class="screen screen-pin">
+    <!-- Sisi Kiri: Krem Bergaris + Bingkai Foto/GIF -->
+    <div class="pin-left">
+      <div id="pin-frame" class="scallop-polaroid">
+        <div class="scallop-inner" id="pin-media-slot"></div>
+      </div>
+    </div>
+
+    <!-- Pemisah Gelombang Vertikal -->
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 60 800" preserveAspectRatio="none">
+        <path
+          d="M0,0 L35,0 Q60,25 35,50 T35,100 T35,150 T35,200 T35,250 T35,300 T35,350 T35,400 T35,450 T35,500 T35,550 T35,600 T35,650 T35,700 T35,750 T35,800 L0,800 Z"
+          fill="#f9f3e3"
+        />
+      </svg>
+    </div>
+
+    <!-- Sisi Kanan: Keypad PIN Ungu Pastel -->
+    <div class="pin-right">
+      <h1 class="pin-title">Masukkan kode rahasia</h1>
+      <p class="pin-subtitle">Tebak kata sandi untuk membuka kejutan 🎁</p>
+
+      <!-- 4 Kotak Digit PIN -->
+      <div id="pin-boxes" class="pin-boxes">
+        <div class="pin-box" data-index="0"></div>
+        <div class="pin-box" data-index="1"></div>
+        <div class="pin-box" data-index="2"></div>
+        <div class="pin-box" data-index="3"></div>
+      </div>
+
+      <!-- Tombol Keypad Angka 0-9 -->
+      <div id="pin-keypad" class="pin-keypad">
+        <button class="key-btn" data-key="1">1</button>
+        <button class="key-btn" data-key="2">2</button>
+        <button class="key-btn" data-key="3">3</button>
+        <button class="key-btn" data-key="4">4</button>
+        <button class="key-btn" data-key="5">5</button>
+        <button class="key-btn" data-key="6">6</button>
+        <button class="key-btn" data-key="7">7</button>
+        <button class="key-btn" data-key="8">8</button>
+        <button class="key-btn" data-key="9">9</button>
+        <div class="key-spacer"></div>
+        <button class="key-btn" data-key="0">0</button>
+        <button class="key-btn key-del" id="key-del" aria-label="Hapus">⌫</button>
+      </div>
+
+      <!-- Tombol Coba Lagi (Muncul saat PIN salah) -->
+      <button id="pin-retry-btn" class="retry-btn hidden">Coba lagi ↺</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN 3: PERTANYAAN INTERAKTIF & PRANK TOMBOL
+  ========================================================== -->
+  <section id="screen-prank" class="screen screen-gingham hidden">
+    <div class="gingham-frame">
+      <div class="prank-content">
+        <h1 id="prank-title" class="prank-title">Aku punya sesuatu buat kamu</h1>
+
+        <div id="prank-sticker-slot" class="prank-sticker-slot"></div>
+
+        <p id="prank-question" class="prank-question">Kamu mau lihat nggak?</p>
+
+        <div id="prank-btn-group" class="prank-btn-group">
+          <button id="btn-yes" class="pill-red-btn">
+            <span>MAU</span> <span class="btn-emoji">❤️</span>
+          </button>
+          <button id="btn-no" class="pill-red-btn">
+            <span>NGGAK</span> <span class="btn-emoji">💔</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN 4: MENU UTAMA 3 KOTAK MISTERI HATI
+  ========================================================== -->
+  <section id="screen-gifts" class="screen screen-gingham hidden">
+    <div class="gingham-frame">
+      <div class="gifts-wrapper">
+        <!-- 3 Kotak Hadiah Bentuk Hati Merah -->
+        <div class="heart-boxes-row">
+          <button class="heart-gift-btn" data-box="1" aria-label="Buka Kotak Misteri 1">
+            <div class="heart-gift-visual">
+              <svg viewBox="0 0 180 165" class="heart-box-svg">
+                <defs>
+                  <linearGradient id="heartGrad1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ff5252" />
+                    <stop offset="65%" stop-color="#d32f2f" />
+                    <stop offset="100%" stop-color="#9a0007" />
+                  </linearGradient>
+                </defs>
+                <!-- Bayangan Bawah -->
+                <ellipse cx="90" cy="154" rx="52" ry="8" fill="rgba(0,0,0,0.14)" />
+                <!-- Badan Kotak Hati -->
+                <path
+                  d="M90 148 C35 112 14 78 14 48 C14 25 32 10 53 10 C69 10 82 19 90 32 C98 19 111 10 127 10 C148 10 166 25 166 48 C166 78 145 112 90 148 Z"
+                  fill="url(#heartGrad1)"
+                />
+                <!-- Garis Tutup Kotak -->
+                <path
+                  d="M17 55 Q90 82 163 55"
+                  fill="none"
+                  stroke="#8e0000"
+                  stroke-width="4"
+                  opacity="0.55"
+                />
+                <!-- Pita Putih Vertikal -->
+                <path d="M83 25 L97 25 L95 144 L85 144 Z" fill="#fff8f8" opacity="0.92" />
+                <!-- Pita Kupu-Kupu Putih di Atas -->
+                <path
+                  d="M90 46 C72 28 54 34 58 48 C61 59 78 55 90 46 Z"
+                  fill="#ffffff"
+                  stroke="#f1d6d6"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M90 46 C108 28 126 34 122 48 C119 59 102 55 90 46 Z"
+                  fill="#ffffff"
+                  stroke="#f1d6d6"
+                  stroke-width="1.5"
+                />
+                <path d="M85 48 L72 68 L80 71 L90 52 Z" fill="#fff5f5" />
+                <path d="M95 48 L108 68 L100 71 L90 52 Z" fill="#fff5f5" />
+                <circle cx="90" cy="46" r="6" fill="#fff" stroke="#f1d6d6" stroke-width="1.5" />
+              </svg>
+            </div>
+            <span class="box-tag" id="tag-box-1">Kotak 1</span>
+          </button>
+
+          <button class="heart-gift-btn" data-box="2" aria-label="Buka Kotak Misteri 2">
+            <div class="heart-gift-visual">
+              <svg viewBox="0 0 180 165" class="heart-box-svg">
+                <defs>
+                  <linearGradient id="heartGrad2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ff5252" />
+                    <stop offset="65%" stop-color="#d32f2f" />
+                    <stop offset="100%" stop-color="#9a0007" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="90" cy="154" rx="52" ry="8" fill="rgba(0,0,0,0.14)" />
+                <path
+                  d="M90 148 C35 112 14 78 14 48 C14 25 32 10 53 10 C69 10 82 19 90 32 C98 19 111 10 127 10 C148 10 166 25 166 48 C166 78 145 112 90 148 Z"
+                  fill="url(#heartGrad2)"
+                />
+                <path
+                  d="M17 55 Q90 82 163 55"
+                  fill="none"
+                  stroke="#8e0000"
+                  stroke-width="4"
+                  opacity="0.55"
+                />
+                <path d="M83 25 L97 25 L95 144 L85 144 Z" fill="#fff8f8" opacity="0.92" />
+                <path
+                  d="M90 46 C72 28 54 34 58 48 C61 59 78 55 90 46 Z"
+                  fill="#ffffff"
+                  stroke="#f1d6d6"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M90 46 C108 28 126 34 122 48 C119 59 102 55 90 46 Z"
+                  fill="#ffffff"
+                  stroke="#f1d6d6"
+                  stroke-width="1.5"
+                />
+                <path d="M85 48 L72 68 L80 71 L90 52 Z" fill="#fff5f5" />
+                <path d="M95 48 L108 68 L100 71 L90 52 Z" fill="#fff5f5" />
+                <circle cx="90" cy="46" r="6" fill="#fff" stroke="#f1d6d6" stroke-width="1.5" />
+              </svg>
+            </div>
+            <span class="box-tag" id="tag-box-2">Kotak 2</span>
+          </button>
+
+          <button class="heart-gift-btn" data-box="3" aria-label="Buka Kotak Misteri 3">
+            <div class="heart-gift-visual">
+              <svg viewBox="0 0 180 165" class="heart-box-svg">
+                <defs>
+                  <linearGradient id="heartGrad3" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ff5252" />
+                    <stop offset="65%" stop-color="#d32f2f" />
+                    <stop offset="100%" stop-color="#9a0007" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="90" cy="154" rx="52" ry="8" fill="rgba(0,0,0,0.14)" />
+                <path
+                  d="M90 148 C35 112 14 78 14 48 C14 25 32 10 53 10 C69 10 82 19 90 32 C98 19 111 10 127 10 C148 10 166 25 166 48 C166 78 145 112 90 148 Z"
+                  fill="url(#heartGrad3)"
+                />
+                <path
+                  d="M17 55 Q90 82 163 55"
+                  fill="none"
+                  stroke="#8e0000"
+                  stroke-width="4"
+                  opacity="0.55"
+                />
+                <path d="M83 25 L97 25 L95 144 L85 144 Z" fill="#fff8f8" opacity="0.92" />
+                <path
+                  d="M90 46 C72 28 54 34 58 48 C61 59 78 55 90 46 Z"
+                  fill="#ffffff"
+                  stroke="#f1d6d6"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M90 46 C108 28 126 34 122 48 C119 59 102 55 90 46 Z"
+                  fill="#ffffff"
+                  stroke="#f1d6d6"
+                  stroke-width="1.5"
+                />
+                <path d="M85 48 L72 68 L80 71 L90 52 Z" fill="#fff5f5" />
+                <path d="M95 48 L108 68 L100 71 L90 52 Z" fill="#fff5f5" />
+                <circle cx="90" cy="46" r="6" fill="#fff" stroke="#f1d6d6" stroke-width="1.5" />
+              </svg>
+            </div>
+            <span class="box-tag" id="tag-box-3">Kotak 3</span>
+          </button>
+        </div>
+
+        <!-- Kartu Instruksi Bawah -->
+        <div class="gift-guide-card">
+          <div id="gift-sticker-slot" class="gift-sticker-slot"></div>
+          <p class="gift-guide-text">Ketuk kotak misterinya untuk membuka hadiahmu!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ISI KOTAK 1: GALERI FOTO "KENANGAN"
+  ========================================================== -->
+  <div id="modal-memories" class="modal-overlay hidden">
+    <div class="scrapbook-card memories-card">
+      <button class="modal-close-btn" id="close-memories" aria-label="Tutup">✕</button>
+
+      <!-- Banner Huruf Gantung KENANGAN -->
+      <div class="kenangan-banner">
+        <div class="banner-string"></div>
+        <div class="banner-letters">
+          <span class="b-tile red">N</span>
+          <span class="b-tile yellow">U</span>
+          <span class="b-tile red">R</span>
+          <span class="b-tile yellow">I</span>
+          <span class="b-tile red">A</span>
+        </div>
+      </div>
+
+      <!-- Area Jemuran Polaroid + Tombol Geser -->
+      <div class="polaroid-stage">
+        <div class="clothesline-rope"></div>
+
+        <button id="prev-photo" class="slider-arrow left" aria-label="Foto Sebelumnya">‹</button>
+
+        <div class="polaroid-viewport">
+          <div id="polaroid-track" class="polaroid-track"></div>
+        </div>
+
+        <button id="next-photo" class="slider-arrow right" aria-label="Foto Berikutnya">›</button>
+      </div>
+
+      <!-- Keterangan Bawah -->
+      <div class="memories-footer">
+        <span class="cam-badge">📷</span>
+        <p id="memories-hint">Geser ke kiri dan kanan untuk melihat foto cewe imut <3 📸</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ISI KOTAK 2: KUE TIUP LILIN "MAKE A WISH"
+  ========================================================== -->
+  <div id="modal-cake" class="modal-overlay hidden">
+    <div class="scrapbook-card cake-card">
+      <button class="modal-close-btn" id="close-cake" aria-label="Tutup">✕</button>
+
+      <h2 id="cake-heading" class="cake-heading">MAKE A WISH</h2>
+
+      <div class="cake-scene">
+        <!-- Tulisan Tangan Kiri -->
+        <div class="cake-doodle-left">
+          <span>i love</span>
+          <span>you ❤️</span>
+        </div>
+
+        <!-- Kue Ulang Tahun 2 Tingkat + 5 Lilin Interaktif -->
+        <div id="birthday-cake" class="birthday-cake" title="Klik kue untuk meniup lilin!">
+          <!-- 5 Lilin -->
+          <div class="candles-row">
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+              <div class="candle-body c1"></div>
+            </div>
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+              <div class="candle-body c2"></div>
+            </div>
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+              <div class="candle-body c3"></div>
+            </div>
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+              <div class="candle-body c4"></div>
+            </div>
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+              <div class="candle-body c5"></div>
+            </div>
+          </div>
+
+          <!-- Tingkat Atas Kue -->
+          <div class="cake-tier-top">
+            <div class="icing-drip"></div>
+            <div class="cake-berries">
+              <span>🍓</span><span>🍒</span><span>🍓</span><span>🍒</span>
+            </div>
+          </div>
+
+          <!-- Tingkat Bawah Kue -->
+          <div class="cake-tier-bottom">
+            <div class="icing-drip"></div>
+            <div class="cake-ribbon-dots"></div>
+          </div>
+
+          <!-- Piring Kue -->
+          <div class="cake-plate"></div>
+        </div>
+
+        <!-- Dekorasi Balon & Minuman Boba Kanan -->
+        <div class="cake-doodle-right">
+          <div class="balloons-cluster">
+            <div class="balloon b-pink"></div>
+            <div class="balloon b-blue"></div>
+          </div>
+          <div class="boba-cup" aria-hidden="true">
+            <div class="boba-straw"></div>
+            <div class="boba-lid"></div>
+            <div class="boba-body">
+              <div class="boba-pearls">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Petunjuk & Tombol Aksi Kue -->
+      <div class="cake-footer">
+        <p id="cake-instruction" class="cake-instruction">
+          Klik kue untuk meniup lilin, lalu lihat apa yang terjadi! 🎂
+        </p>
+
+        <div id="cake-actions" class="cake-actions hidden">
+          <button id="relight-btn" class="pill-red-btn small">Nyalakan Lilin Lagi</button>
+          <button id="back-from-cake-btn" class="pill-outline-btn small">Kembali ke Hadiah</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ISI KOTAK 3: KARTU UCAPAN UTAMA EFEK MENGETIK
+  ========================================================== -->
+  <section id="screen-letter" class="screen screen-letter hidden">
+    <button id="back-from-letter-btn" class="letter-back-btn">Kembali</button>
+
+    <div class="letter-container">
+      <!-- Sisi Kiri: Polaroid Bingkai Kotak Ungu + Pita -->
+      <div class="letter-left">
+        <div class="purple-gingham-polaroid">
+          <div class="polaroid-photo-box" id="letter-photo-slot"></div>
+          <div class="polaroid-caption-strip"></div>
+          <!-- Pita Ungu di Pojok Kiri Bawah -->
+          <div class="purple-bow" aria-hidden="true">🎀</div>
+        </div>
+      </div>
+
+      <!-- Sisi Kanan: Teks Ucapan Efek Mengetik -->
+      <div class="letter-right">
+        <h2 id="letter-typed-title" class="letter-typed-title"></h2>
+        <div id="letter-typed-body" class="letter-typed-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

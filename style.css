@@ -1,0 +1,1456 @@
+/* =========================================================
+   RESET & VARIABEL WARNA
+========================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+:root {
+  --purple-bg: #9378d8;
+  --purple-dark: #4a148c;
+  --gold: #f4b400;
+  --gold-bright: #ffd54f;
+  --cream: #fffdf9;
+  --cream-warm: #f9f3e3;
+  --red-main: #d32f2f;
+  --red-dark: #b71c1c;
+  --text-dark: #3b2322;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+  background-color: #1a0b2e;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Tombol Musik Mengambang */
+.music-toggle {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 950;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(211, 47, 47, 0.9);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.music-toggle:hover {
+  transform: scale(1.08);
+}
+
+/* Layer Konfeti */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  overflow: hidden;
+}
+
+.confetti-dot {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.85;
+  animation: floatConfetti linear infinite;
+}
+
+.confetti-burst-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: burstFall 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes floatConfetti {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(0) rotate(360deg);
+  }
+}
+
+@keyframes burstFall {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) rotate(720deg) scale(0.7);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   HALAMAN 1: TIRAI PANGGUNG MERAH & JAM ANALOG
+========================================================= */
+.screen-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.screen-curtain.curtain-done {
+  pointer-events: none;
+}
+
+.curtain {
+  position: absolute;
+  top: 0;
+  width: 50.5%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #7f0000 0px,
+    #b71c1c 18px,
+    #e53935 34px,
+    #b71c1c 50px,
+    #6a0000 66px
+  );
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+  transition: transform 1.6s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 1;
+}
+
+.curtain-left {
+  left: 0;
+  border-right: 3px solid #5c0000;
+}
+
+.curtain-right {
+  right: 0;
+  border-left: 3px solid #5c0000;
+}
+
+.screen-curtain.open .curtain-left {
+  transform: translateX(-105%);
+}
+
+.screen-curtain.open .curtain-right {
+  transform: translateX(105%);
+}
+
+.clock-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.screen-curtain.open .clock-stage {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+/* Jam Analog */
+.analog-clock {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe082, #f4b400);
+  padding: 10px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 25px rgba(244, 180, 0, 0.45);
+}
+
+.clock-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #6a1b9a, #38006b);
+  border: 3px solid #ffd54f;
+}
+
+.clock-brand {
+  position: absolute;
+  top: 26%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: #ffe082;
+  white-space: nowrap;
+}
+
+.roman {
+  position: absolute;
+  font-family: "Fredoka", serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffd54f;
+  transform: translate(-50%, -50%);
+}
+
+.r-12 { top: 12%; left: 50%; }
+.r-1  { top: 17%; left: 69%; }
+.r-2  { top: 31%; left: 83%; }
+.r-3  { top: 50%; left: 88%; }
+.r-4  { top: 69%; left: 83%; }
+.r-5  { top: 83%; left: 69%; }
+.r-6  { top: 88%; left: 50%; }
+.r-7  { top: 83%; left: 31%; }
+.r-8  { top: 69%; left: 17%; }
+.r-9  { top: 50%; left: 12%; }
+.r-10 { top: 31%; left: 17%; }
+.r-11 { top: 17%; left: 31%; }
+
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  border-radius: 4px;
+}
+
+.hour-hand {
+  width: 5px;
+  height: 46px;
+  margin-left: -2.5px;
+  background: #ffd54f;
+}
+
+.minute-hand {
+  width: 3.5px;
+  height: 66px;
+  margin-left: -1.75px;
+  background: #fff59d;
+}
+
+.second-hand {
+  width: 2px;
+  height: 74px;
+  margin-left: -1px;
+  background: #ff5252;
+}
+
+.clock-center-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: #ffd54f;
+  border: 2px solid #4a148c;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Kotak Hitung Mundur Digital */
+.countdown-box {
+  background: linear-gradient(180deg, #4a148c 0%, #2c0754 100%);
+  border: 2px solid #f4b400;
+  border-radius: 16px;
+  padding: 14px 28px;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.countdown-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #ffe082;
+  margin-bottom: 4px;
+}
+
+.digital-time {
+  font-family: "Fredoka", monospace;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #ffd54f;
+  text-shadow: 0 0 14px rgba(255, 213, 79, 0.65);
+}
+
+.countdown-sub {
+  font-size: 12px;
+  font-style: italic;
+  color: #f8bbd0;
+  margin-top: 4px;
+}
+
+/* =========================================================
+   UMUM UNTUK SCREEN
+========================================================= */
+.screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================================
+   HALAMAN 2: LAYAR KUNCI PIN
+========================================================= */
+.screen-pin {
+  display: flex;
+  background-color: var(--purple-bg);
+}
+
+.pin-left {
+  width: 44%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #f9f3e3 0px,
+    #f9f3e3 24px,
+    #f3ead5 24px,
+    #f3ead5 48px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.scallop-polaroid {
+  width: min(300px, 85%);
+  aspect-ratio: 1 / 1.06;
+  background: #dfd3ff;
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: 0 14px 30px rgba(74, 20, 140, 0.16);
+  border: 5px dotted #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.scallop-polaroid.shake {
+  animation: shakeBox 0.45s ease;
+}
+
+@keyframes shakeBox {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(8px); }
+}
+
+.scallop-inner {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scallop-inner img,
+.scallop-inner svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wave-divider {
+  width: 36px;
+  height: 100%;
+  margin-left: -1px;
+  flex-shrink: 0;
+}
+
+.wave-divider svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pin-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.pin-title {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.pin-subtitle {
+  font-size: 14px;
+  opacity: 0.92;
+  margin-bottom: 24px;
+}
+
+.pin-boxes {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.pin-box {
+  width: 48px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #ffffff;
+  color: #5e35b1;
+  font-family: "Fredoka", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 12px rgba(49, 27, 146, 0.18);
+  transition: transform 0.15s ease;
+}
+
+.pin-box.filled {
+  transform: scale(1.06);
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  gap: 14px;
+}
+
+.key-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  color: #5e35b1;
+  font-family: "Fredoka", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(49, 27, 146, 0.2);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.key-btn:hover {
+  transform: translateY(-2px);
+  background: #f3e5f5;
+}
+
+.key-btn:active {
+  transform: scale(0.93);
+}
+
+.key-btn.key-del {
+  background: #ef5350;
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.key-btn.key-del:hover {
+  background: #e53935;
+}
+
+.retry-btn {
+  margin-top: 8px;
+  padding: 12px 30px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: #e53935;
+  color: #ffffff;
+  font-family: "Fredoka", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(183, 28, 28, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.retry-btn:hover {
+  transform: scale(1.05);
+}
+
+/* =========================================================
+   HALAMAN 3 & 4: BINGKAI KOTAK-KOTAK MERAH (GINGHAM)
+========================================================= */
+.screen-gingham {
+  background-color: #d32f2f;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.5) 50%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.5) 50%, transparent 50%);
+  background-size: 28px 28px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gingham-frame {
+  width: 100%;
+  height: 100%;
+  background: var(--cream);
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 4px #ffcdd2, 0 12px 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pertanyaan Prank */
+.prank-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 520px;
+  z-index: 2;
+}
+
+.prank-title {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(26px, 3.6vw, 38px);
+  font-weight: 700;
+  color: var(--red-dark);
+  margin-bottom: 18px;
+}
+
+.prank-sticker-slot {
+  width: 190px;
+  height: 190px;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.prank-sticker-slot img,
+.prank-sticker-slot svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.prank-question {
+  font-family: "Fredoka", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: #5d4037;
+  margin-bottom: 22px;
+}
+
+.prank-btn-group {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pill-red-btn {
+  padding: 12px 32px;
+  border-radius: 999px;
+  border: 3px solid #ffcdd2;
+  background: linear-gradient(180deg, #e53935 0%, #c62828 100%);
+  color: #ffffff;
+  font-family: "Fredoka", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(198, 40, 40, 0.3);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pill-red-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 20px rgba(198, 40, 40, 0.38);
+}
+
+.pill-red-btn.small {
+  padding: 10px 22px;
+  font-size: 14px;
+}
+
+.pill-outline-btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 2px solid #d32f2f;
+  background: #ffffff;
+  color: #d32f2f;
+  font-family: "Fredoka", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.pill-outline-btn:hover {
+  background: #ffebee;
+}
+
+/* =========================================================
+   HALAMAN 4: MENU 3 KOTAK MISTERI HATI
+========================================================= */
+.gifts-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+  max-width: 780px;
+  z-index: 2;
+}
+
+.heart-boxes-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 4vw, 48px);
+  width: 100%;
+}
+
+.heart-gift-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: gentleBob 2.6s ease-in-out infinite;
+}
+
+.heart-gift-btn:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.heart-gift-btn:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+.heart-gift-btn:hover {
+  transform: translateY(-10px) scale(1.09) rotate(-2deg);
+}
+
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.heart-gift-visual {
+  width: clamp(105px, 16vw, 155px);
+  height: clamp(98px, 15vw, 145px);
+}
+
+.heart-box-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.box-tag {
+  font-family: "Fredoka", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b71c1c;
+  background: #ffebee;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #ffcdd2;
+}
+
+.box-tag.opened {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-color: #a5d6a7;
+}
+
+.gift-guide-card {
+  background: #ffffff;
+  border: 2px solid #f5e6e8;
+  border-radius: 20px;
+  padding: 18px 32px;
+  box-shadow: 0 10px 26px rgba(183, 28, 28, 0.09);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 380px;
+}
+
+.gift-sticker-slot {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gift-sticker-slot img,
+.gift-sticker-slot svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gift-guide-text {
+  font-family: "Fredoka", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #4e342e;
+  line-height: 1.35;
+}
+
+/* =========================================================
+   MODAL SCRAPBOOK (KOTAK 1 & KOTAK 2)
+========================================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(62, 24, 24, 0.35);
+  backdrop-filter: blur(3px);
+  z-index: 850;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.scrapbook-card {
+  position: relative;
+  width: min(940px, 96vw);
+  min-height: min(530px, 88vh);
+  background: #fffdf8;
+  border-radius: 24px;
+  border: 4px solid #ffcdd2;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  animation: popCard 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popCard {
+  from { opacity: 0; transform: scale(0.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #ef5350;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
+  transition: transform 0.15s ease;
+}
+
+.modal-close-btn:hover {
+  transform: scale(1.1);
+}
+
+/* =========================================================
+   ISI KOTAK 1: GALERI FOTO "KENANGAN"
+========================================================= */
+.kenangan-banner {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+  margin-bottom: 10px;
+}
+
+.banner-string {
+  position: absolute;
+  top: 14px;
+  width: 68%;
+  height: 22px;
+  border-bottom: 2.5px solid #bcaaa4;
+  border-radius: 50%;
+}
+
+.banner-letters {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.b-tile {
+  width: 34px;
+  height: 38px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Fredoka", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffffff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.b-tile.red {
+  background: #d32f2f;
+  transform: rotate(-4deg);
+}
+
+.b-tile.yellow {
+  background: #f9a825;
+  transform: rotate(4deg);
+}
+
+.polaroid-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 12px 42px;
+}
+
+.clothesline-rope {
+  position: absolute;
+  top: 22px;
+  left: 36px;
+  right: 36px;
+  height: 3px;
+  background: #a1887f;
+  border-radius: 3px;
+}
+
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: #e53935;
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.slider-arrow:hover {
+  transform: translateY(-50%) scale(1.1);
+}
+
+.slider-arrow.left {
+  left: 4px;
+}
+
+.slider-arrow.right {
+  right: 4px;
+}
+
+.polaroid-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 14px 4px;
+}
+
+.polaroid-track {
+  display: flex;
+  gap: 22px;
+  transition: transform 0.42s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.memory-polaroid {
+  position: relative;
+  flex: 0 0 calc(33.333% - 15px);
+  min-width: 210px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 12px 12px 16px;
+  border: 3px dashed #ef9a9a;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+  text-align: center;
+  transform-origin: top center;
+  transition: transform 0.25s ease;
+}
+
+.memory-polaroid:nth-child(odd) {
+  transform: rotate(-2deg);
+}
+
+.memory-polaroid:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.memory-polaroid:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+/* Penjepit & Pita Pink di Atas Polaroid */
+.polaroid-clip {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+}
+
+.memory-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fce4ec;
+  margin-bottom: 10px;
+}
+
+.memory-img-wrap img,
+.memory-img-wrap svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.memory-caption {
+  font-family: "Patrick Hand", cursive;
+  font-size: 17px;
+  font-weight: 700;
+  color: #4e342e;
+  line-height: 1.2;
+}
+
+.memory-date {
+  font-size: 11px;
+  color: #8d6e63;
+  margin-top: 3px;
+}
+
+.memories-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #fff3e0;
+  border: 1.5px solid #ffe0b2;
+  border-radius: 999px;
+  padding: 8px 18px;
+  margin: 0 auto;
+}
+
+.memories-footer p {
+  font-size: 13px;
+  font-weight: 500;
+  color: #5d4037;
+}
+
+/* =========================================================
+   ISI KOTAK 2: KUE TIUP LILIN "MAKE A WISH"
+========================================================= */
+.cake-card {
+  border-right: 16px solid #e53935;
+}
+
+.cake-heading {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  color: var(--red-dark);
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.cake-scene {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 16px;
+  flex: 1;
+  padding: 10px 0;
+}
+
+.cake-doodle-left {
+  font-family: "Patrick Hand", cursive;
+  font-size: 28px;
+  color: #c62828;
+  transform: rotate(-10deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Desain Kue 2 Tingkat */
+.birthday-cake {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.birthday-cake:hover {
+  transform: scale(1.03);
+}
+
+.candles-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: -2px;
+  z-index: 3;
+}
+
+.candle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.candle-body {
+  width: 10px;
+  height: 36px;
+  border-radius: 3px 3px 0 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffffff 0px,
+    #ffffff 4px,
+    #ff5252 4px,
+    #ff5252 8px
+  );
+  border: 1px solid #e57373;
+}
+
+.candle-body.c2,
+.candle-body.c4 {
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffffff 0px,
+    #ffffff 4px,
+    #42a5f5 4px,
+    #42a5f5 8px
+  );
+  border-color: #64b5f6;
+}
+
+.flame {
+  width: 12px;
+  height: 18px;
+  background: radial-gradient(circle at 50% 70%, #fff9c4 10%, #ffb300 55%, #ff5722 100%);
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  box-shadow: 0 0 12px #ffca28, 0 0 22px #ff7043;
+  margin-bottom: 2px;
+  animation: flicker 0.45s infinite alternate;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.birthday-cake.blown .flame {
+  opacity: 0;
+  transform: scale(0.1);
+}
+
+@keyframes flicker {
+  from { transform: scale(1) rotate(-3deg); }
+  to { transform: scale(1.1) rotate(3deg); }
+}
+
+.smoke {
+  position: absolute;
+  top: -14px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(158, 158, 158, 0.65);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.birthday-cake.blown .smoke {
+  animation: smokeRise 1.4s ease-out forwards;
+}
+
+@keyframes smokeRise {
+  0% { opacity: 0.8; transform: translateY(0) scale(0.8); }
+  100% { opacity: 0; transform: translateY(-28px) scale(2); }
+}
+
+.cake-tier-top {
+  position: relative;
+  width: 165px;
+  height: 54px;
+  background: #fff3e0;
+  border: 3px solid #d7ccc8;
+  border-radius: 14px 14px 4px 4px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+}
+
+.icing-drip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: #ff8a80;
+  border-radius: 10px 10px 12px 12px;
+}
+
+.cake-berries {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+  z-index: 2;
+}
+
+.cake-tier-bottom {
+  position: relative;
+  width: 235px;
+  height: 68px;
+  background: #ffe0b2;
+  border: 3px solid #d7ccc8;
+  border-radius: 12px 12px 6px 6px;
+  margin-top: -2px;
+}
+
+.cake-tier-bottom .icing-drip {
+  background: #f48fb1;
+}
+
+.cake-plate {
+  width: 270px;
+  height: 14px;
+  background: #efebe9;
+  border: 2px solid #bcaaa4;
+  border-radius: 999px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Dekorasi Balon & Boba Kanan */
+.cake-doodle-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.balloons-cluster {
+  display: flex;
+  gap: 8px;
+}
+
+.balloon {
+  width: 34px;
+  height: 42px;
+  border-radius: 50%;
+  position: relative;
+  animation: gentleBob 2.4s ease-in-out infinite;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  width: 1.5px;
+  height: 18px;
+  background: #9e9e9e;
+}
+
+.b-pink {
+  background: radial-gradient(circle at 30% 30%, #ff80ab, #ec407a);
+}
+
+.b-blue {
+  background: radial-gradient(circle at 30% 30%, #81d4fa, #29b6f6);
+  animation-delay: 0.5s;
+}
+
+.boba-cup {
+  position: relative;
+  width: 46px;
+  height: 62px;
+  margin-top: 12px;
+}
+
+.boba-straw {
+  position: absolute;
+  top: -16px;
+  right: 12px;
+  width: 6px;
+  height: 22px;
+  background: #ef5350;
+  transform: rotate(14deg);
+  border-radius: 3px;
+}
+
+.boba-lid {
+  width: 50px;
+  height: 8px;
+  margin-left: -2px;
+  background: #ffffff;
+  border: 2px solid #8d6e63;
+  border-radius: 999px;
+}
+
+.boba-body {
+  width: 46px;
+  height: 52px;
+  background: linear-gradient(180deg, #f5deb3 0%, #d2a679 100%);
+  border: 2px solid #8d6e63;
+  border-radius: 4px 4px 12px 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 5px;
+}
+
+.boba-pearls {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.boba-pearls span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3e2723;
+}
+
+.cake-footer {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.cake-instruction {
+  font-size: 14px;
+  font-weight: 500;
+  color: #5d4037;
+}
+
+.cake-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* =========================================================
+   ISI KOTAK 3: KARTU UCAPAN UNGU EFEK MENGETIK
+========================================================= */
+.screen-letter {
+  background-color: var(--purple-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  overflow-y: auto;
+}
+
+.letter-back-btn {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  border: none;
+  background: #ffffff;
+  color: #5e35b1;
+  font-family: "Fredoka", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 5px 15px rgba(49, 27, 146, 0.2);
+  transition: transform 0.15s ease;
+}
+
+.letter-back-btn:hover {
+  transform: scale(1.06);
+}
+
+.letter-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 5vw, 64px);
+  width: 100%;
+  max-width: 1040px;
+  z-index: 2;
+}
+
+.letter-left {
+  flex-shrink: 0;
+}
+
+.purple-gingham-polaroid {
+  position: relative;
+  width: clamp(230px, 26vw, 300px);
+  padding: 16px 16px 34px;
+  border-radius: 12px;
+  background-color: #b39ddb;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.55) 50%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.55) 50%, transparent 50%);
+  background-size: 20px 20px;
+  box-shadow: 0 18px 38px rgba(49, 27, 146, 0.32);
+  transform: rotate(-3deg);
+}
+
+.polaroid-photo-box {
+  width: 100%;
+  aspect-ratio: 1 / 1.08;
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.polaroid-photo-box img,
+.polaroid-photo-box svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.purple-bow {
+  position: absolute;
+  bottom: -14px;
+  left: -12px;
+  font-size: 40px;
+  filter: hue-rotate(255deg) saturate(1.4);
+  transform: rotate(-15deg);
+}
+
+.letter-right {
+  flex: 1;
+  color: #ffffff;
+  font-family: "Courier Prime", monospace;
+  max-width: 580px;
+}
+
+.letter-typed-title {
+  font-size: clamp(20px, 2.5vw, 27px);
+  font-weight: 700;
+  margin-bottom: 18px;
+  line-height: 1.35;
+}
+
+.letter-typed-body {
+  font-size: clamp(14px, 1.5vw, 16px);
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: #ffffff;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  animation: blinkCursor 0.7s infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* =========================================================
+   RESPONSIF UNTUK LAYAR HP
+========================================================= */
+@media (max-width: 768px) {
+  .screen-pin {
+    flex-direction: column;
+  }
+  .pin-left {
+    width: 100%;
+    height: 36%;
+    padding: 14px;
+  }
+  .scallop-polaroid {
+    width: 165px;
+  }
+  .wave-divider {
+    display: none;
+  }
+  .pin-right {
+    height: 64%;
+    padding: 14px;
+  }
+  .pin-keypad {
+    grid-template-columns: repeat(3, 50px);
+    gap: 10px;
+  }
+  .key-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+  .memory-polaroid {
+    flex: 0 0 100%;
+  }
+  .cake-doodle-left,
+  .cake-doodle-right {
+    display: none;
+  }
+  .letter-container {
+    flex-direction: column;
+    padding-top: 42px;
+    text-align: center;
+  }
+}
